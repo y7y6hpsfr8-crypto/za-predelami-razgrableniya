@@ -896,7 +896,7 @@ document.getElementById("exhibitNext").addEventListener("click",()=>{
   document.getElementById("exhibitPlay").style.display="none";
   document.getElementById("exhibitFinish").hidden=false;
   document.getElementById("exhibitFinalScore").textContent=exhibitScore+" / "+exhibits.length;
-  document.getElementById("exhibitFinalTitle").textContent=exhibitScore===10?"Ты раскрыл все пять историй":exhibitScore>=3?"Ты узнал судьбу большей части коллекции":"Теперь истории этих предметов тебе знакомы";
+  document.getElementById("exhibitFinalTitle").textContent=exhibitScore===10?"Ты раскрыл все десять историй":exhibitScore>=3?"Ты узнал судьбу большей части коллекции":"Теперь истории этих предметов тебе знакомы";
   const url=new URL(window.location.href);url.searchParams.delete("item");url.hash="";window.history.replaceState({},"",url.toString());
  }
 });
