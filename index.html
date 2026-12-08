@@ -483,6 +483,16 @@ img{max-width:100%;display:block}
 .photo-lightbox-close:hover{background:var(--gold);color:#171611}
 @media(max-width:600px){.photo-lightbox{padding:9vh 3vw}.photo-lightbox img{max-width:94vw;max-height:82vh}.photo-lightbox-close{top:10px;right:10px}}
 
+
+/* Responsive, accessible photo viewer */
+.station-gallery-grid img{cursor:zoom-in;touch-action:manipulation}
+.station-gallery-grid img:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.photo-lightbox[hidden]{display:none!important}
+.photo-lightbox{position:fixed;inset:0;z-index:9999;background:rgba(8,8,7,.96);display:flex;align-items:center;justify-content:center;padding:5vh 4vw;cursor:zoom-out;overscroll-behavior:contain}
+.photo-lightbox img{display:block;max-width:92vw;max-height:88vh;width:auto;height:auto;object-fit:contain;image-rendering:auto;box-shadow:0 20px 70px rgba(0,0,0,.7);cursor:default}
+.photo-lightbox-close{position:absolute;top:18px;right:22px;width:46px;height:46px;border:1px solid var(--gold);background:#171611;color:var(--gold2);font:32px/1 var(--serif);cursor:pointer;z-index:1}
+@media(max-width:600px){.photo-lightbox{padding:9vh 3vw}.photo-lightbox img{max-width:94vw;max-height:82vh}.photo-lightbox-close{top:10px;right:10px}}
+
 </style>
 </head>
 <body>
@@ -1020,34 +1030,52 @@ const backTop=document.getElementById('backTop');
 window.addEventListener('scroll',()=>backTop.classList.toggle('visible',window.scrollY>450),{passive:true});
 if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target);}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('shown'));}
 
-const photoLightbox=document.getElementById('photoLightbox');
-const photoLightboxImage=document.getElementById('photoLightboxImage');
-const photoLightboxClose=document.getElementById('photoLightboxClose');
-const closePhotoLightbox=()=>{
- if(photoLightbox.hidden)return;
- photoLightbox.hidden=true;
- photoLightboxImage.removeAttribute('src');
- document.body.style.overflow='';
-};
-document.querySelectorAll('.station-gallery-grid img').forEach(img=>{
- img.tabIndex=0;
- img.setAttribute('role','button');
- img.setAttribute('aria-label','Открыть фотографию крупнее');
- const openPhoto=()=>{
-  photoLightboxImage.src=img.currentSrc||img.src;
-  photoLightboxImage.alt=img.alt||'Фотография проведения игры';
-  photoLightbox.hidden=false;
-  document.body.style.overflow='hidden';
-  photoLightboxClose.focus();
+
+document.addEventListener('DOMContentLoaded',()=>{
+ const photoLightbox=document.getElementById('photoLightbox');
+ const photoLightboxImage=document.getElementById('photoLightboxImage');
+ const photoLightboxClose=document.getElementById('photoLightboxClose');
+ if(!photoLightbox||!photoLightboxImage||!photoLightboxClose)return;
+
+ const closePhotoLightbox=()=>{
+  if(photoLightbox.hidden)return;
+  photoLightbox.hidden=true;
+  photoLightboxImage.removeAttribute('src');
+  document.body.style.overflow='';
  };
- img.addEventListener('click',openPhoto);
- img.addEventListener('keydown',event=>{
-  if(event.key==='Enter'||event.key===' '){event.preventDefault();openPhoto();}
+
+ document.querySelectorAll('.station-gallery-grid img').forEach(img=>{
+  img.tabIndex=0;
+  img.setAttribute('role','button');
+  img.setAttribute('aria-label','Открыть фотографию крупнее');
+  img.style.cursor='zoom-in';
+
+  const openPhoto=()=>{
+   photoLightboxImage.src=img.currentSrc||img.src;
+   photoLightboxImage.alt=img.alt||'Фотография проведения игры';
+   photoLightbox.hidden=false;
+   document.body.style.overflow='hidden';
+   photoLightboxClose.focus();
+  };
+
+  img.addEventListener('click',openPhoto);
+  img.addEventListener('keydown',event=>{
+   if(event.key==='Enter'||event.key===' '){event.preventDefault();openPhoto();}
+  });
+ });
+
+ photoLightboxClose.addEventListener('click',event=>{
+  event.stopPropagation();
+  closePhotoLightbox();
+ });
+ photoLightbox.addEventListener('click',event=>{
+  if(event.target===photoLightbox)closePhotoLightbox();
+ });
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape')closePhotoLightbox();
  });
 });
-photoLightboxClose.addEventListener('click',event=>{event.stopPropagation();closePhotoLightbox();});
-photoLightbox.addEventListener('click',event=>{if(event.target===photoLightbox)closePhotoLightbox();});
-document.addEventListener('keydown',event=>{if(event.key==='Escape')closePhotoLightbox();});
+
 
 </script>
 
