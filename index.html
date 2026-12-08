@@ -455,6 +455,23 @@ img{max-width:100%;display:block}
 .station-step b{font:500 23px var(--serif);color:var(--white)}
 .station-step small{font-size:10px;color:var(--muted);line-height:1.5}
 @media(max-width:700px){.station-actions{flex-direction:column;align-items:stretch}.station-actions .btn{width:100%}}
+
+/* User photographs: game testing gallery */
+.station-gallery{margin-top:42px}
+.station-gallery-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:16px}
+.station-gallery-head h3{font:500 clamp(29px,3.8vw,40px)/1.05 var(--serif);color:var(--white);margin:8px 0 0}
+.station-gallery-head p{font-size:11px;color:var(--muted);max-width:250px;margin:0}
+.station-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.station-gallery-grid figure{margin:0;min-width:0;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.station-gallery-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:none}
+.station-gallery-grid figcaption{padding:13px 15px 15px;color:#c8bfad;font-size:11px;line-height:1.55}
+@media(max-width:700px){
+ .station-gallery{margin-top:30px}
+ .station-gallery-head{align-items:flex-start;flex-direction:column;gap:7px}
+ .station-gallery-grid{grid-template-columns:1fr}
+ .station-gallery-grid img{aspect-ratio:4/3}
+}
+
 </style>
 </head>
 <body>
@@ -708,6 +725,27 @@ img{max-width:100%;display:block}
     <div class="station-step"><span>02</span><div><b>Находка</b><small>Найти спрятанные фрагменты изображения</small></div></div>
     <div class="station-step"><span>03</span><div><b>Реставрация</b><small>Собрать изображение из найденных частей</small></div></div>
     <div class="qr-mini-note">На листе — 10 QR-кодов. Каждый ведёт прямо к истории соответствующего экспоната в интерактивной коллекции сайта.</div>
+   </div>
+  </div>
+
+  <div class="station-gallery reveal">
+   <div class="station-gallery-head">
+    <div><div class="kicker">Апробация игры</div><h3>Игра в работе</h3></div>
+    <p>Фотографии проведения игры с участниками</p>
+   </div>
+   <div class="station-gallery-grid">
+    <figure>
+     <img src="./images/station-1.webp" alt="Участники знакомятся с игровыми материалами" loading="lazy" decoding="async">
+     <figcaption>Знакомство с игровыми материалами</figcaption>
+    </figure>
+    <figure>
+     <img src="./images/station-2.webp" alt="Участники работают с игровыми материалами и QR-кодами" loading="lazy" decoding="async">
+     <figcaption>Работа с карточками, QR-кодами и экспонатами</figcaption>
+    </figure>
+    <figure>
+     <img src="./images/station-3.webp" alt="Участники совместно выполняют игровое задание" loading="lazy" decoding="async">
+     <figcaption>Совместная работа над игровым заданием</figcaption>
+    </figure>
    </div>
   </div>
  </div>
