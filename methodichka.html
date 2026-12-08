@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11110f">
+<title>Методические рекомендации — Литературные станции</title>
+<style>
+:root{--bg:#11110f;--paper:#e9dfc9;--muted:#a9a18f;--gold:#b89a60;--gold2:#d8c092;--line:rgba(216,192,146,.25);--panel:#1b1a16}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--paper);font:15px/1.7 Arial,sans-serif}
+.page{width:min(900px,calc(100% - 36px));margin:0 auto;padding:42px 0 70px}
+header{border-bottom:1px solid var(--line);padding-bottom:25px;margin-bottom:30px}
+.kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;color:#f5f0e5}
+h1{font-size:clamp(38px,7vw,62px);line-height:1;margin:13px 0}
+header p,.lead{color:var(--muted);max-width:720px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 34px}
+.btn{display:inline-block;border:1px solid var(--gold);padding:11px 16px;color:var(--gold2);text-decoration:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:transparent;cursor:pointer}
+.btn.primary{background:var(--gold);color:#171611}
+h2{font-size:34px;margin:34px 0 12px}
+h3{font-size:25px;margin:0 0 8px}
+p,li{color:#c8bfad}
+.panel{background:var(--panel);border:1px solid var(--line);padding:22px 24px;margin:15px 0}
+.station{display:grid;grid-template-columns:58px 1fr;gap:16px;align-items:start}
+.num{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font:20px Georgia,serif}
+ul{padding-left:20px}
+li{margin:7px 0}
+.note{border-left:2px solid var(--gold);padding:12px 18px;background:#201e18;color:#d4c8b3}
+footer{border-top:1px solid var(--line);margin-top:42px;padding-top:18px;color:#827b6e;font-size:11px}
+@media print{
+ @page{size:A4;margin:18mm}
+ body{background:#fff;color:#222;font-size:11pt}
+ .page{width:auto;padding:0}
+ header{border-color:#aaa}
+ h1,h2,h3{color:#111}
+ .kicker{color:#725a2c}
+ header p,.lead,p,li{color:#333}
+ .panel,.note{background:#fff;border:1px solid #bbb;color:#222;break-inside:avoid}
+ .num{color:#5d4824;border-color:#8a713f}
+ .actions{display:none}
+ footer{color:#555;border-color:#aaa}
+}
+</style>
+</head>
+<body>
+<main class="page">
+<header>
+ <div class="kicker">Проект «За пределами разграбления» · практический продукт</div>
+ <h1>Литературные станции</h1>
+ <p>Методические рекомендации по проведению учебной игры, посвящённой судьбе культурного наследия дворцовых пригородов Ленинграда в годы Великой Отечественной войны.</p>
+</header>
+<div class="actions">
+ <a class="btn" href="./index.html#baggage">← Вернуться на сайт</a>
+ <button class="btn primary" type="button" onclick="window.print()">Распечатать методичку</button>
+</div>
+<h2>О замысле игры</h2>
+<p class="lead">Игра построена как последовательное прохождение трёх станций. Участники знакомятся с темой эвакуации и утрат культурных ценностей, находят фрагменты изображения и восстанавливают целую картину.</p>
+<div class="panel">
+ <h3>Цель</h3>
+ <p>В доступной интерактивной форме познакомить участников с судьбой культурных ценностей дворцовых пригородов Ленинграда в период Великой Отечественной войны.</p>
+</div>
+<h2>Ход игры</h2>
+<section class="panel station">
+ <div class="num">01</div>
+ <div><h3>Эвакуация</h3>
+  <p>Участникам предлагаются карточки с изображениями культурных объектов. Необходимо распределить карточки по двум категориям: «Спасено» и «Утрачено».</p>
+  <p><strong>Задача станции:</strong> определить, какие предметы удалось сохранить или эвакуировать, а какие были утрачены.</p>
+ </div>
+</section>
+<section class="panel station">
+ <div class="num">02</div>
+ <div><h3>Находка</h3>
+  <p>Участники ищут спрятанные фрагменты изображения.</p>
+  <p><strong>Задача станции:</strong> обнаружить части изображения, необходимые для следующего этапа игры.</p>
+ </div>
+</section>
+<section class="panel station">
+ <div class="num">03</div>
+ <div>
+  <h3>Реставрация</h3>
+  <p>Из фрагментов, найденных на предыдущей станции, участники собирают целое изображение.</p>
+  <p><strong>Задача станции:</strong> восстановить изображение и увидеть, как отдельные части складываются в единое целое.</p>
+ </div>
+</section>
+<h2>Материалы для проведения</h2>
+<ul>
+ <li>карточки с изображениями культурных объектов для станции «Эвакуация»;</li>
+ <li>две зоны или ячейки с обозначениями «Спасено» и «Утрачено»;</li>
+ <li>заранее подготовленные и спрятанные фрагменты изображения для станции «Находка»;</li>
+ <li>основа или свободная поверхность для сборки изображения на станции «Реставрация»;</li>
+ <li>интерактивный цифровой сайт проекта и лист QR-кодов для перехода к историям экспонатов.</li>
+</ul>
+<h2>Использование сайта и QR-кодов</h2>
+<p>QR-коды связывают материалы физической игры с интерактивной коллекцией сайта. Каждый из десяти кодов открывает историю соответствующего экспоната. Участники могут перейти к дополнительной информации, рассмотреть материалы и продолжить знакомство с историей предмета.</p>
+<div class="note">Игра может использоваться на уроках истории, занятиях по краеведению, классных часах и во внеурочной деятельности. Продолжительность и формат работы можно адаптировать к числу участников и условиям занятия.</div>
+<footer>«За пределами разграбления» · Литературные станции</footer>
+</main>
+</body>
+</html>
