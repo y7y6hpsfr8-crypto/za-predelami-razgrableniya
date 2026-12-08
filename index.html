@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#11110f">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="Истории культурного наследия дворцовых пригородов Ленинграда в годы оккупации: утраты, спасение и восстановление.">
-<title>За пределами разграбления — цифровой музей истории</title>
+<title>За пределами разграбления — интерактивный цифровой сайт</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -375,7 +375,7 @@ img{max-width:100%;display:block}
 .brand-sub{margin-top:1px}
 .place-credit{font-size:9px;color:#827a6c;margin-top:13px;line-height:1.6}
 .place-credit a{color:#b6a98f;text-decoration:underline;text-decoration-color:rgba(216,192,146,.25);text-underline-offset:3px}
-/* Five-object interactive collection */
+/* Ten-object interactive collection */
 .exhibit-game{background:linear-gradient(135deg,#211f19,#151511 72%);border:1px solid var(--line);padding:clamp(20px,4vw,42px);position:relative;overflow:hidden}
 .exhibit-game:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 15% 0%,rgba(184,154,96,.08),transparent 42%)}
 .exhibit-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;position:relative;z-index:1}
@@ -440,6 +440,18 @@ img{max-width:100%;display:block}
  .brand-sub{font-size:6px;letter-spacing:.1em}
  .menu-toggle{padding:7px 9px;font-size:10px;flex:0 0 auto}
 }
+
+/* Literary stations */
+.station-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.station-actions .btn{margin-top:0}
+.station-visual{display:grid;gap:17px}
+.station-step{display:flex;align-items:center;gap:16px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.station-step:last-of-type{border-bottom:0;padding-bottom:0}
+.station-step>span{width:38px;height:38px;flex:0 0 38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font:500 17px var(--serif)}
+.station-step div{display:flex;flex-direction:column;gap:3px}
+.station-step b{font:500 23px var(--serif);color:var(--white)}
+.station-step small{font-size:10px;color:var(--muted);line-height:1.5}
+@media(max-width:700px){.station-actions{flex-direction:column;align-items:stretch}.station-actions .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -447,11 +459,11 @@ img{max-width:100%;display:block}
  <div class="wrap nav">
   <a class="brand" href="#top" aria-label="На главную">
    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M5 18 24 7l19 11M8 21h32M11 21v17m9-17v17m8-17v17m9-17v17M7 41h34M5 45h38" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/><path d="M16 14h16M21 10h6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
-   <span class="brand-copy"><span class="brand-name">За пределами разграбления</span><span class="brand-sub">Цифровой музей памяти</span></span>
+   <span class="brand-copy"><span class="brand-name">За пределами разграбления</span><span class="brand-sub">Интерактивный цифровой сайт</span></span>
   </a>
   <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">Меню ☰</button>
   <nav class="nav-links" id="navLinks">
-   <a href="#about">История</a><a href="#chronology">Хронология</a><a href="#places">География</a><a href="#stories">Интерактивная коллекция</a><a href="#baggage">Литературный багаж</a><a href="#quiz">Викторина</a>
+   <a href="#about">История</a><a href="#chronology">Хронология</a><a href="#places">География</a><a href="#stories">Интерактивная коллекция</a><a href="#baggage">Литературные станции</a><a href="#quiz">Викторина</a>
   </nav>
  </div>
 </header>
@@ -606,9 +618,9 @@ img{max-width:100%;display:block}
 
 <section class="section" id="stories">
  <div class="wrap">
-  <div class="section-head reveal"><div><div class="kicker">04 / Интерактивная коллекция</div><h2>Узнай судьбу<br>экспоната</h2></div><p>Пять подлинных историй культурных ценностей. Рассмотри фотографию, выбери один из трёх ответов и открой документальную историю предмета.</p></div>
+  <div class="section-head reveal"><div><div class="kicker">04 / Интерактивная коллекция</div><h2>Узнай судьбу<br>экспоната</h2></div><p>Десять историй культурных ценностей. Рассмотри фотографию, выбери один из трёх ответов и открой документальную историю предмета.</p></div>
   <div class="exhibit-game reveal" id="exhibitGame">
-   <div class="exhibit-topbar"><span class="small-caps" id="exhibitCategory">КАРТИНА · ГАТЧИНА</span><span class="quiz-progress" id="exhibitProgress">Экспонат 1 из 5</span></div>
+   <div class="exhibit-topbar"><span class="small-caps" id="exhibitCategory">КАРТИНА · ГАТЧИНА</span><span class="quiz-progress" id="exhibitProgress">Экспонат 1 из 10</span></div>
    <div class="exhibit-progress"><span id="exhibitProgressBar"></span></div>
    <div class="exhibit-layout" id="exhibitPlay">
     <figure class="exhibit-image-wrap">
@@ -616,7 +628,7 @@ img{max-width:100%;display:block}
      <figcaption id="exhibitImageCaption">Подлинный портрет, возвращённый в Гатчинский дворец в 2022 году · ГМЗ «Гатчина»</figcaption>
     </figure>
     <div class="exhibit-content">
-     <div class="kicker">История предмета <span id="exhibitNumber">01 / 05</span></div>
+     <div class="kicker">История предмета <span id="exhibitNumber">01 / 10</span></div>
      <h3 id="exhibitTitle">Портрет Александра III в бытность великим князем</h3>
      <p id="exhibitIntro">Сергей Зарянко, 1870 год. Портрет находился в Гатчинском дворце до оккупации.</p>
      <div class="exhibit-question-label">ВОПРОС</div>
@@ -634,7 +646,7 @@ img{max-width:100%;display:block}
     </div>
    </div>
    <div class="exhibit-finish" id="exhibitFinish" hidden>
-    <div class="kicker">Коллекция исследована</div><strong id="exhibitFinalScore">0 / 5</strong>
+    <div class="kicker">Коллекция исследована</div><strong id="exhibitFinalScore">0 / 10</strong>
     <h3 id="exhibitFinalTitle">Спасибо за внимание</h3>
     <p>У каждого предмета своя судьба: что-то удалось вернуть, что-то пришлось воссоздать, а некоторые оригиналы уже невозможно увидеть.</p>
     <button class="btn primary" id="exhibitRestart" type="button">Пройти коллекцию заново ↻</button>
@@ -679,20 +691,20 @@ img{max-width:100%;display:block}
  <div class="wrap">
   <div class="qr-route reveal">
    <div class="qr-route-copy">
-    <div class="kicker">07 / Физическая экспозиция и цифровой музей</div>
-    <h2 class="serif">Литературный багаж</h2>
-    <p>Физическая экспозиция объединяет предметы-символы, напоминающие о судьбе культурного наследия. Рядом с каждым предметом размещается отдельный QR-код.</p>
-    <p>Посетитель рассматривает предмет, сканирует код и сразу попадает к соответствующему экспонату в интерактивной игре — без поиска нужной истории вручную.</p>
-    <a href="./qr-codes.html" class="btn">Открыть лист QR-кодов для печати ↗</a>
-   </div>
-   <div class="qr-route-visual">
-    <div class="qr-route-line"><span>01</span><i></i><span>02</span><i></i><span>03</span></div>
-    <div class="qr-route-items">
-     <div><b>Предмет</b><span>В физической экспозиции</span></div>
-     <div><b>QR-код</b><span>Сразу к нужной истории</span></div>
-     <div><b>Игра</b><span>Ответ, документы и фотографии</span></div>
+    <div class="kicker">07 / Практический продукт проекта</div>
+    <h2 class="serif">Литературные станции</h2>
+    <p>Учебная игра знакомит участников с судьбой культурных ценностей дворцовых пригородов Ленинграда в годы Великой Отечественной войны. Она состоит из трёх последовательных станций.</p>
+    <p>На станции «Эвакуация» участники распределяют карточки по категориям «Спасено» и «Утрачено». На станции «Находка» ищут спрятанные фрагменты изображения. На станции «Реставрация» собирают из найденных частей целую картину.</p>
+    <div class="station-actions">
+     <a href="./methodichka.html" class="btn primary">Открыть методичку ↗</a>
+     <a href="./qr-codes.html" class="btn">Открыть лист с QR-кодами ↗</a>
     </div>
-    <div class="qr-mini-note">Пять отдельных QR-кодов ведут к портрету Александра III, Гатчинскому дворцу, «Самсону», флорентийской мозаике и треножной вазе.</div>
+   </div>
+   <div class="qr-route-visual station-visual">
+    <div class="station-step"><span>01</span><div><b>Эвакуация</b><small>Распределить карточки: «Спасено» и «Утрачено»</small></div></div>
+    <div class="station-step"><span>02</span><div><b>Находка</b><small>Найти спрятанные фрагменты изображения</small></div></div>
+    <div class="station-step"><span>03</span><div><b>Реставрация</b><small>Собрать изображение из найденных частей</small></div></div>
+    <div class="qr-mini-note">На листе — 10 QR-кодов. Каждый ведёт прямо к истории соответствующего экспоната в интерактивной коллекции сайта.</div>
    </div>
   </div>
  </div>
