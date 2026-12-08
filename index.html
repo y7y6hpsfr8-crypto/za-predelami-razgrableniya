@@ -472,6 +472,17 @@ img{max-width:100%;display:block}
  .station-gallery-grid img{aspect-ratio:4/3}
 }
 
+
+/* Click-to-enlarge gallery photos */
+.station-gallery-grid img{cursor:zoom-in}
+.station-gallery-grid img:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.photo-lightbox[hidden]{display:none}
+.photo-lightbox{position:fixed;inset:0;z-index:100;background:rgba(8,8,7,.94);display:grid;place-items:center;padding:5vh 5vw;cursor:zoom-out;backdrop-filter:blur(5px)}
+.photo-lightbox img{display:block;max-width:90vw;max-height:88vh;width:auto;height:auto;object-fit:contain;box-shadow:0 20px 70px rgba(0,0,0,.65);cursor:default}
+.photo-lightbox-close{position:absolute;top:18px;right:22px;width:44px;height:44px;border:1px solid var(--gold);background:#171611;color:var(--gold2);font:32px/1 var(--serif);cursor:pointer;z-index:1}
+.photo-lightbox-close:hover{background:var(--gold);color:#171611}
+@media(max-width:600px){.photo-lightbox{padding:9vh 3vw}.photo-lightbox img{max-width:94vw;max-height:82vh}.photo-lightbox-close{top:10px;right:10px}}
+
 </style>
 </head>
 <body>
@@ -1008,6 +1019,42 @@ navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLin
 const backTop=document.getElementById('backTop');
 window.addEventListener('scroll',()=>backTop.classList.toggle('visible',window.scrollY>450),{passive:true});
 if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target);}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('shown'));}
+
+const photoLightbox=document.getElementById('photoLightbox');
+const photoLightboxImage=document.getElementById('photoLightboxImage');
+const photoLightboxClose=document.getElementById('photoLightboxClose');
+const closePhotoLightbox=()=>{
+ if(photoLightbox.hidden)return;
+ photoLightbox.hidden=true;
+ photoLightboxImage.removeAttribute('src');
+ document.body.style.overflow='';
+};
+document.querySelectorAll('.station-gallery-grid img').forEach(img=>{
+ img.tabIndex=0;
+ img.setAttribute('role','button');
+ img.setAttribute('aria-label','Открыть фотографию крупнее');
+ const openPhoto=()=>{
+  photoLightboxImage.src=img.currentSrc||img.src;
+  photoLightboxImage.alt=img.alt||'Фотография проведения игры';
+  photoLightbox.hidden=false;
+  document.body.style.overflow='hidden';
+  photoLightboxClose.focus();
+ };
+ img.addEventListener('click',openPhoto);
+ img.addEventListener('keydown',event=>{
+  if(event.key==='Enter'||event.key===' '){event.preventDefault();openPhoto();}
+ });
+});
+photoLightboxClose.addEventListener('click',event=>{event.stopPropagation();closePhotoLightbox();});
+photoLightbox.addEventListener('click',event=>{if(event.target===photoLightbox)closePhotoLightbox();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closePhotoLightbox();});
+
 </script>
+
+<div class="photo-lightbox" id="photoLightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+ <button class="photo-lightbox-close" id="photoLightboxClose" type="button" aria-label="Закрыть фотографию">×</button>
+ <img id="photoLightboxImage" alt="">
+</div>
+
 </body>
 </html>
